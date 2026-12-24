@@ -123,3 +123,33 @@ class TestPendingApprovals(IntegrationTestCase):
 		names = [t.get("about") for t in api.pending_approvals()["assigned_to_me"]]
 		self.assertIn("Check connector", names)
 		todo.delete()
+
+
+class TestConnectorSettings(IntegrationTestCase):
+	def test_save_writes_system_settings(self):
+		doc = frappe.get_single("Connector Settings")
+		doc.onload()
+		original = doc.server_name
+		doc.server_name = "Connector Test"
+		doc.save()
+		self.assertEqual(frappe.db.get_single_value("System Settings", "server_name"), "Connector Test")
+		doc.server_name = original
+		doc.save()
+
+	def test_only_administrator_sees_it(self):
+		from frappe.desk.doctype.desktop_icon.desktop_icon import get_roles_by_icon
+
+		from nxt_connector.connector.doctype.connector_settings.connector_settings import get_connections
+
+		self.assertEqual(get_roles_by_icon([frappe._dict(name="Connector")]).get("Connector"), ["Administrator"])
+
+		email = f"connector-{random_string(6)}@example.com"
+		user = frappe.get_doc(
+			{"doctype": "User", "email": email, "first_name": "SM", "roles": [{"role": "System Manager"}]}
+		).insert()
+		frappe.set_user(user.name)
+		try:
+			self.assertFalse(frappe.has_permission("Connector Settings", "read"))
+			self.assertRaises(frappe.PermissionError, get_connections)
+		finally:
+			frappe.set_user("Administrator")

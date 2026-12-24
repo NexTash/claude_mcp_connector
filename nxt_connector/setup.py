@@ -6,6 +6,8 @@ or OAuth Settings are never overwritten by a migrate.
 
 import frappe
 
+MCP_ENDPOINT = "/api/v2/mcp"
+
 AGENT_INSTRUCTIONS = """\
 You are connected to this site's ERP through MCP. You act as the signed-in user
 and see only what their roles allow.
@@ -58,6 +60,10 @@ def configure():
 
 	if frappe.flags.in_install == "nxt_connector":
 		enable_on_install()
+
+	from nxt_connector.connector.doctype.connector_settings.connector_settings import ensure_saved
+
+	ensure_saved()
 
 
 def enable_on_install():

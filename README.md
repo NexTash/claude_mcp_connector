@@ -57,6 +57,19 @@ Installing does three things:
 Migrate never overwrites values you change. The settings are under
 System Settings → AI Agents and OAuth Settings.
 
+## Connector page
+
+The desk shows a **Connector** icon to the Administrator only. It opens
+Connector Settings, which has:
+
+- the connector URL and connection steps;
+- the switches: on/off, server name, extra roles allowed to connect;
+- the instructions sent to Claude;
+- the apps that have connected, with a Disconnect button.
+
+No other user sees the icon or can open the page, System Managers included.
+The values are stored in System Settings, where Frappe's MCP server reads them.
+
 ## Connect
 
 The person who connects needs a Desk user. Employee portal users cannot

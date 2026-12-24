@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 12:00:00.000000",
+ "description": "Claude connector (MCP) for this site. Only the Administrator sees this page.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "connection_html",
+  "server_section",
+  "enable_mcp",
+  "server_name",
+  "column_break_server",
+  "additional_mcp_roles",
+  "instructions_section",
+  "agent_instructions",
+  "connections_section",
+  "connections_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connect"
+  },
+  {
+   "fieldname": "connection_html",
+   "fieldtype": "HTML",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "server_section",
+   "fieldtype": "Section Break",
+   "label": "Server"
+  },
+  {
+   "default": "1",
+   "description": "Off: no AI client can connect, and connected ones stop working.",
+   "fieldname": "enable_mcp",
+   "fieldtype": "Check",
+   "label": "Enable Connector"
+  },
+  {
+   "description": "The name Claude shows for this connection.",
+   "fieldname": "server_name",
+   "fieldtype": "Data",
+   "label": "Server Name"
+  },
+  {
+   "fieldname": "column_break_server",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Desk users can always connect. Add roles here to let other users (such as portal-only employees) connect too.",
+   "fieldname": "additional_mcp_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Extra Roles Allowed to Connect",
+   "options": "MCP Access Role"
+  },
+  {
+   "fieldname": "instructions_section",
+   "fieldtype": "Section Break",
+   "label": "Instructions for Claude"
+  },
+  {
+   "description": "Sent to Claude every time it connects: what this site is for and how to work on it.",
+   "fieldname": "agent_instructions",
+   "fieldtype": "Long Text",
+   "label": "Agent Instructions"
+  },
+  {
+   "fieldname": "connections_section",
+   "fieldtype": "Section Break",
+   "label": "Connected Apps"
+  },
+  {
+   "fieldname": "connections_html",
+   "fieldtype": "HTML",
+   "label": "Connected Apps"
+  }
+ ],
+ "hide_toolbar": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Connector",
+ "name": "Connector Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "Administrator",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
