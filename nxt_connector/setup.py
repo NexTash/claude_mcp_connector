@@ -30,6 +30,8 @@ the site, never from guesses. Read the skills this server publishes when a task
 touches an area they cover.
 """
 
+FRAPPE_RESOURCE_NAME = "Frappe Framework Application"  # Frappe's own default
+
 OAUTH_FLAGS = (
 	"show_auth_server_metadata",
 	"show_protected_resource_metadata",
@@ -50,6 +52,9 @@ def configure():
 	if changed:
 		settings.flags.ignore_mandatory = True
 		settings.save(ignore_permissions=True)
+
+	if frappe.db.get_single_value("OAuth Settings", "resource_name") in (None, "", FRAPPE_RESOURCE_NAME):
+		frappe.db.set_single_value("OAuth Settings", "resource_name", settings.server_name)
 
 	if frappe.flags.in_install == "nxt_connector":
 		enable_on_install()
