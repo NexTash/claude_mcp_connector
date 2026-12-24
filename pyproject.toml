@@ -1,0 +1,30 @@
+[project]
+name = "nxt_connector"
+authors = [
+    { name = "NexTash", email = "support@nextash.com"}
+]
+description = "Lean MCP connector for Frappe sites: adds report, search, submit and approval tools to Frappe's built-in MCP server"
+requires-python = ">=3.14"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=16.0.0" # Installed and managed by bench.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = ["B904", "E501", "F401", "W191"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
